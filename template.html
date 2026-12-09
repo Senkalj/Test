@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Studio 01 — Virtual TV Set</title>
+<style>
+  :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #210f18; color: #fff3e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; }
+  #viewport { position: fixed; inset: 0; overflow: hidden; background: #422333; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  .header { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; padding: 23px 26px 56px; pointer-events: none; background: linear-gradient(#1b0e1b83, transparent); }
+  h1 { margin: 0 0 4px; font: 500 34px/.94 Georgia, serif; letter-spacing: -.055em; }
+  .subtitle { font-size: 9px; font-weight: 650; text-transform: uppercase; letter-spacing: .23em; color: #fff0da; }
+  .toolbar { position: absolute; inset: auto 0 0; padding: 54px 25px 20px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-end; background: linear-gradient(transparent, #210f18a8); pointer-events: none; }
+  .toolbar > * { pointer-events: auto; }
+  .panel { display: flex; gap: 3px; align-items: center; padding: 4px; background: #27141dcc; border: 1px solid #fff0d447; border-radius: 12px; backdrop-filter: blur(14px); }
+  button, .download { color: #fff3e7; font: 600 12px/1 system-ui, sans-serif; text-decoration: none; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 11px; cursor: pointer; white-space: nowrap; }
+  button:hover, .download:hover { background: #fff1dc22; }
+  button:focus-visible, .download:focus-visible { outline: 2px solid #ffe3a9; outline-offset: 2px; }
+  [data-view][aria-pressed=true] { background: #ffd59d; color: #40222a; }
+  #lighting { pointer-events: auto; background: #321622cf; border-color: #ffe9c16e; box-shadow: 0 3px 14px #2b110d36; }
+  #lighting::before { content: ''; display: inline-block; vertical-align: 1px; margin-right: 7px; width: 6px; height: 6px; border-radius: 50%; background: #ff886c; box-shadow: 0 0 8px #ff815c; }
+  #lighting[aria-pressed=true]::before { background: #ffcf83; }
+  .hint { margin-bottom: 8px; text-shadow: 0 1px 5px #1e0a13; font-size: 11px; color: #fff3e7; }
+  .error { display: none; position: absolute; inset: 44% 15% auto; padding: 16px; border-radius: 9px; background: #321622; text-align: center; }
+  [data-ready=error] .error { display: block; }
+  @media (max-width: 720px) {
+    .header { padding: 17px 14px 35px; }
+    h1 { font-size: 29px; }
+    .toolbar { padding: 45px 10px 12px; gap: 6px; flex-wrap: wrap; }
+    .hint { display: none; }
+    button, .download { padding: 9px 8px; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Interactive three-dimensional television studio">
+  <header class="header">
+    <div><h1>Studio 01</h1><div class="subtitle">Virtual TV set</div></div>
+    <button id="lighting" type="button" aria-label="Toggle low light" aria-pressed="false">On air</button>
+  </header>
+  <div class="error" role="status">The studio could not load. Check that WebGL 2 is enabled in your browser.</div>
+  <div class="toolbar">
+    <div class="panel" role="group" aria-label="Camera views">
+      <button type="button" data-view="wide" aria-pressed="true">Wide</button>
+      <button type="button" data-view="stage" aria-pressed="false">Stage</button>
+      <button type="button" data-view="diagonal" aria-pressed="false">Diagonal</button>
+    </div>
+    <div class="hint">Drag to orbit · Scroll or pinch to zoom</div>
+    <div class="panel" role="group" aria-label="Studio tools">
+      <button id="reset" type="button">Reset</button>
+      <button id="capture" type="button">Save PNG</button>
+      <a class="download" href="./" download="studio.html">Save HTML</a>
+    </div>
+  </div>
+</main>
+<script type="module">
+try {
+  /* SCENE_BUNDLE */
+} catch (error) {
+  document.documentElement.dataset.ready = 'error';
+  console.error(error);
+}
+const download = document.querySelector('.download');
+download.href = location.href;
+</script>
+</body>
+</html>
